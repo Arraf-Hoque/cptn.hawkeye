@@ -3,11 +3,12 @@
     <head>
     <link rel="stylesheet" href="style.css"> 
     <title>Thespian Stage Main Page</title>
+    <script src="jquery.js"></script>
     </head>
 
 <body class="drink-page">
     
-    <div class="header">
+    <div class="header" id="topNav">
     <div class="row-container">
         <a class="thespianStage" href="index.html"><h1>Thespian Stage</h1></a>
         <div class="box-last">
@@ -33,12 +34,19 @@
                     <h2><dt>"Water" - <span style="color: blue;">300 gil</span></dt></h2>
                     <h3><dd>This is just 96% alcohol, 3% is your last hopes and dreams, the last percent being your want to strip after you drink this. Drink at your own risk.</dd></h3>
                     <h2><dt>Blue Fairy - <span style="color: blue;">200 gil</span></dt></h2>
-                    <h3><dd>Light, airy and magical. One of these will make your teeth blue. Hope you brushed them well.</dd></h3>                
+                    <h3><dd>Light, airy and magical. One of these will make your teeth blue. Hope you brushed them well.</dd></h3>    
+                                
                 </dl>
             
         </div>
     </div>
 
+    <script>
+    $(window).on("load", function() {
+        $("#topNav").show();
+        $("#info").animate({top: "-100px", left: "1000px", opacity: 1}, 1000);
 
+    });
+</script>
 </body>
 </html>

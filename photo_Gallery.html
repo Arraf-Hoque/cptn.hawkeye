@@ -5,11 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
     <title>Photo Gallery - Thespian Stage</title>
+    <script src="functions.js" defer></script>
+
 </head>
 <body>
     <div class="header">
         <div class="row-container">
-            <a class="thespianStage" href="thespian_Home.html"><h1>Thespian Stage</h1></a>
+            <a class="thespianStage" href="index.html"><h1>Thespian Stage</h1></a>
             <div class="box-last">
                 <h1>
                     <a class="headerRight" href="drink_Menu.html">Drink Menu</a>
@@ -20,9 +22,53 @@
             </div>
         </div>
     </div>
-    <main>
-        <h1>Photo Gallery</h1>
-        
-    </main>
+    <h2 style="text-align:center">Photo Gallery</h2>
+    <!-- PhotoGallery-->
+
+    <div class="galleryContainer">
+
+        <div class="gallerySlides">
+            <div class="galleryNumberText">1/4</div>
+                <img src="Home.png" style="width:100%">
+        </div>
+        <div class="gallerySlides">
+            <div class="galleryNumberText">2/4</div>
+                <img src="DrinkBack.png" style="width:100%">
+        </div>
+        <div class="gallerySlides">
+            <div class="galleryNumberText">3/4</div>
+                <img src="gallery1.webp" style="width:100%">
+        </div>
+        <div class="gallerySlides">
+            <div class="galleryNumberText">4/4</div>
+                <img src="Gallery2.png" style="width:100%">
+        </div>
+
+        <a class="galleryPrev" onclick="plusSlides(-1)">&#10094</a>
+        <a class="galleryNext" onclick="plusSlides(1)">&#10095</a>
+
+        <div class="galleryCaptionContainer">
+            <p id = "caption"></p>
+        </div>
+
+
+        <div class="galleryRow">
+            <div class="galleryColumn">
+                <img class="demo cursor" src="Home.png" style="width:50%" onclick="currentSlide(1)">
+            </div>
+            <div class="galleryColumn">
+                <img class="demo cursor" src="DrinkBack.png" style="width:50%" onclick="currentSlide(2)">
+            </div>
+            <div class="galleryColumn">
+                <img class="demo cursor" src="gallery1.webp" style="width:50%" onclick="currentSlide(3)">
+            </div>
+            <div class="galleryColumn">
+                <img class="demo cursor" src="Gallery2.png" style="width:50%" onclick="currentSlide(4)">
+            </div>
+        </div>
+
+
+
+    </div>
 </body>
 </html>

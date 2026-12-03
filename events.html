@@ -4,25 +4,13 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css"> 
+    <script src="jquery.js"></script>
 
 	<title>Events</title>
 </head>
-<style>
-    #testContainer{
-    widht:auto;
-    height:auto;
-    position:relative;
-    background-color: black;
-}
-#testAnimation{
-    width:50px;
-    height:50px;
-    position:absolute;
-    background-color:blueviolet;
-}
-</style>
+
 <body>
-    <div class="header">
+    <div class="header" id="topNav">
     <div class="row-container">
         <a class="thespianStage" href="index.html"><h1>Thespian Stage</h1></a>
         <div class="box-last">
@@ -34,33 +22,56 @@
             </h1>
         </div>
     </div> 
-    </div><button onclick="myMove()">Click Me</button>
-    <div id="testContainer">
-    <div id="testAnimation"></div>
-    
-    <script>
-        var id = null;
-        function myMove() {
-        var elem = document.getElementById("testAnimation");  
-        elem.style.opacity = "0";
-        var pos = 0;
-        var opp = 0;
-        clearInterval(id);
-        id = setInterval(frame, 10);
-        function frame() {
-            if (pos == 350) {
-            clearInterval(id);
-            } else {
-            pos++;
-            opp++;
-            elem.style.opacity = opp / 100;
-            elem.style.top = pos + 'px'; 
-            elem.style.left = pos + 'px';
-            }
-        }
-        }
-    </script>
 
+
+    </div>
+
+    <main class="events">
+        <h1>Events Calendar</h1>
+        <h1>   </h1>
+        <div class="calendar-layout">
+            <section class="calendar-container" aria-label="Calendar">
+                <header class="calendar-header">
+                    <button id="calendar-prev" class="calendar-nav" type="button" aria-label="Previous month">&lt;</button>
+                    <h2 class="calendar-current-date"></h2>
+                    <button id="calendar-next" class="calendar-nav" type="button" aria-label="Next month">&gt;</button>
+                </header>
+                <div class="calendar-body">
+                    <ul class="calendar-weekdays" aria-hidden="true">
+                        <li>Sun</li>
+                        <li>Mon</li>
+                        <li>Tue</li>
+                        <li>Wed</li>
+                        <li>Thu</li>
+                        <li>Fri</li>
+                        <li>Sat</li>
+                    </ul>
+                    <ul class="calendar-dates" aria-label="Calendar dates"></ul>
+                </div>
+            </section>
+
+            <section class="event-panel" aria-labelledby="event-panel-title">
+                <h2 id="event-panel-title">Events on <span id="selected-date-label"></span></h2>
+                <form id="event-form">
+                    <label for="event-name">Event name</label>
+                    <div class="event-form-row">
+                        <input id="event-name" name="event-name" type="text" maxlength="100" required>
+                        <button type="submit">Add Event</button>
+                    </div>
+                </form>
+                <p id="event-message" class="event-message" role="status" aria-live="polite"></p>
+                <ul id="event-list" class="event-list"></ul>
+            </section>
+        </div>
+    </main>
+    <script src="calendar.js"></script>
+    <script>
+    $(window).on("load", function() {
+        $("#topNav").show();
+        $("#info").animate({top: "-100px", left: "1000px", opacity: 1}, 1000);
+
+    });
+</script>
 
 </body>
 </html>

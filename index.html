@@ -4,12 +4,13 @@
 <head>
     <link rel="stylesheet" href="style.css"> 
     <title>Thespian Stage Main Page</title>
-    <script type = "text/javascript" src="animations.js" defer></script>
+    <!--<script src="animations.js" defer></script>--->
     <script src="functions.js" defer></script>
+    <script src="jquery.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
 <body class="home-page">
-    <div class="header">
+    <div class="headerMain" id="topNav">
     <div class="row-container">
         <a class="thespianStage" href="index.html"><h1>Thespian Stage</h1></a>
         <div class="box-last">
@@ -24,7 +25,7 @@
 
     </div>
     
-    <div class="banner-container">
+    <div class="banner-containerMain" id="info">
         <div class="box-right">
             <h1>
                 LOCALS FAVOURITE RESTURANT IN <span style="color:#c7a6ff">SHIROGANE WARD 1</span>
@@ -75,23 +76,17 @@
             <input type="submit" value="Send">
             </form>
         </div>
-        <button onclick="sayHello()">Say Hello</button>
-
-        <script>
-            window.addEventListener('DOMContentLoaded', (event) => {
-                logMessage();
-            });
-        </script>
         </div>
         </div>
         
     </div>
     <!--calander system, Working Socials, form validit-->
-    
-
-    
+    <script>
+        $(window).on("load", function() {
+            $("#topNav").animate({width: "98.3%"}, 2000, "swing", function(){$("#topNav .row-container").animate({opacity: 1}, 1000);});
             
-        
-       
+            $("#info").animate({height: "650px", opacity: 1}, 2000, "swing", function(){$("#info .box-right").animate({opacity: 1}, 1000);});
+        });
+    </script>
 </body>
 </html>
