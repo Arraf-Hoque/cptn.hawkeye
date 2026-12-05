@@ -1,34 +1,29 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css"> 
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Events - Thespian Stage</title>
     <script src="jquery.js"></script>
-
-	<title>Events</title>
+    <script src="animations.js" defer></script>
 </head>
 
 <body>
-    <div class="header" id="topNav">
-    <div class="row-container">
-        <a class="thespianStage" href="index.html"><h1>Thespian Stage</h1></a>
-        <div class="box-last">
-           <h1>
-            <a class="headerRight" href="drink_Menu.html">Drink Menu</a>  
-            <a class="headerRight" href="events.html">Events</a>
-            <a class="headerRight" href="photo_Gallery.html">Photo Gallery</a>
-            <a class="headerRight" href="https://na.finalfantasyxiv.com/"> FFXIV</a>
-            </h1>
+    <header class="header" id="topNav">
+        <div class="row-container">
+            <a class="thespianStage" href="index.html"><h1><span style="color:#c7a6ff">Thespian Stage</span></h1></a>
+            <nav aria-label="Main navigation">
+                <a class="headerRight" href="drink_Menu.html"><h1><span style="color:#c7a6ff">Drink Menu</span></h1></a>
+                <a class="headerRight" href="events.html"><h1><span style="color:#c7a6ff">Events</span></h1></a>
+                <a class="headerRight" href="photo_Gallery.html"><h1><span style="color:#c7a6ff">Photo Gallery</span></h1></a>
+                <a class="headerRight" href="https://na.finalfantasyxiv.com/"><h1><span style="color:#c7a6ff">FFXIV</span></h1></a>
+            </nav>
         </div>
-    </div> 
-
-
-    </div>
+    </header>
 
     <main class="events">
         <h1>Events Calendar</h1>
-        <h1>   </h1>
         <div class="calendar-layout">
             <section class="calendar-container" aria-label="Calendar">
                 <header class="calendar-header">
@@ -65,13 +60,5 @@
         </div>
     </main>
     <script src="calendar.js"></script>
-    <script>
-    $(window).on("load", function() {
-        $("#topNav").show();
-        $("#info").animate({top: "-100px", left: "1000px", opacity: 1}, 1000);
-
-    });
-</script>
-
 </body>
 </html>

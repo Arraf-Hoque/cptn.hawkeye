@@ -5,70 +5,70 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
     <title>Photo Gallery - Thespian Stage</title>
-    <script src="functions.js" defer></script>
-
+    <script src="jquery.js"></script>
+    <script src="animations.js" defer></script>
+    <script src="photoGallery.js" defer></script>
 </head>
 <body>
-    <div class="header">
+    <header class="header" id="topNav">
         <div class="row-container">
-            <a class="thespianStage" href="index.html"><h1>Thespian Stage</h1></a>
-            <div class="box-last">
-                <h1>
-                    <a class="headerRight" href="drink_Menu.html">Drink Menu</a>
-                    <a class="headerRight" href="events.html">Events</a>
-                    <a class="headerRight" href="photo_Gallery.html">Photo Gallery</a>
-                    <a class="headerRight" href="https://na.finalfantasyxiv.com/"> FFXIV</a>
-                </h1>
-            </div>
+            <a class="thespianStage" href="index.html"><h1><span style="color:#c7a6ff">Thespian Stage</span></h1></a>
+            <nav aria-label="Main navigation">
+                <a class="headerRight" href="drink_Menu.html"><h1><span style="color:#c7a6ff">Drink Menu</span></h1></a>
+                <a class="headerRight" href="events.html"><h1><span style="color:#c7a6ff">Events</span></h1></a>
+                <a class="headerRight" href="photo_Gallery.html"><h1><span style="color:#c7a6ff">Photo Gallery</span></h1></a>
+                <a class="headerRight" href="https://na.finalfantasyxiv.com/"><h1><span style="color:#c7a6ff">FFXIV</span></h1></a>
+            </nav>
         </div>
-    </div>
-    <h2 style="text-align:center">Photo Gallery</h2>
-    <!-- PhotoGallery-->
+    </header>
 
-    <div class="galleryContainer">
-
+    <main class="galleryContainer" aria-label="Photo gallery">
         <div class="gallerySlides">
-            <div class="galleryNumberText">1/4</div>
-                <img src="Home.png" style="width:100%">
+            <div class="galleryNumberText"></div>
+            <img src="Home.png" alt="Thespian Stage home page">
         </div>
         <div class="gallerySlides">
-            <div class="galleryNumberText">2/4</div>
-                <img src="DrinkBack.png" style="width:100%">
+            <div class="galleryNumberText"></div>
+            <img src="DrinkBack.png" alt="Drink menu background">
         </div>
         <div class="gallerySlides">
-            <div class="galleryNumberText">3/4</div>
-                <img src="gallery1.webp" style="width:100%">
+            <div class="galleryNumberText"></div>
+            <img src="gallery1.webp" alt="Photo gallery image three">
         </div>
         <div class="gallerySlides">
-            <div class="galleryNumberText">4/4</div>
-                <img src="Gallery2.png" style="width:100%">
+            <div class="galleryNumberText"></div>
+            <img src="Gallery2.png" alt="Photo gallery image four">
         </div>
 
-        <a class="galleryPrev" onclick="plusSlides(-1)">&#10094</a>
-        <a class="galleryNext" onclick="plusSlides(1)">&#10095</a>
+        <button class="galleryPrev" type="button" aria-label="Previous image">&#10094;</button>
+        <button class="galleryNext" type="button" aria-label="Next image">&#10095;</button>
 
         <div class="galleryCaptionContainer">
-            <p id = "caption"></p>
+            <p id="caption" aria-live="polite"></p>
         </div>
 
-
-        <div class="galleryRow">
+        <div class="galleryRow" aria-label="Choose an image">
             <div class="galleryColumn">
-                <img class="demo cursor" src="Home.png" style="width:50%" onclick="currentSlide(1)">
+                <button class="galleryThumbnail" type="button" aria-label="Show home page image" aria-pressed="false">
+                    <img class="demo cursor" src="Home.png" alt="">
+                </button>
             </div>
             <div class="galleryColumn">
-                <img class="demo cursor" src="DrinkBack.png" style="width:50%" onclick="currentSlide(2)">
+                <button class="galleryThumbnail" type="button" aria-label="Show drink menu background" aria-pressed="false">
+                    <img class="demo cursor" src="DrinkBack.png" alt="">
+                </button>
             </div>
             <div class="galleryColumn">
-                <img class="demo cursor" src="gallery1.webp" style="width:50%" onclick="currentSlide(3)">
+                <button class="galleryThumbnail" type="button" aria-label="Show gallery image three" aria-pressed="false">
+                    <img class="demo cursor" src="gallery1.webp" alt="">
+                </button>
             </div>
             <div class="galleryColumn">
-                <img class="demo cursor" src="Gallery2.png" style="width:50%" onclick="currentSlide(4)">
+                <button class="galleryThumbnail" type="button" aria-label="Show gallery image four" aria-pressed="false">
+                    <img class="demo cursor" src="Gallery2.png" alt="">
+                </button>
             </div>
         </div>
-
-
-
-    </div>
+    </main>
 </body>
 </html>

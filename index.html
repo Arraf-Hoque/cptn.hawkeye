@@ -2,91 +2,81 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link rel="stylesheet" href="style.css"> 
-    <title>Thespian Stage Main Page</title>
-    <!--<script src="animations.js" defer></script>--->
-    <script src="functions.js" defer></script>
-    <script src="jquery.js"></script>
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Thespian Stage</title>
+    <script src="jquery.js"></script>
+    <script src="animations.js" defer></script>
 </head>
 <body class="home-page">
-    <div class="headerMain" id="topNav">
-    <div class="row-container">
-        <a class="thespianStage" href="index.html"><h1>Thespian Stage</h1></a>
-        <div class="box-last">
-           <h1>
-            <a class="headerRight" href="drink_Menu.html">Drink Menu</a>  
-            <a class="headerRight" href="events.html">Events</a>
-            <a class="headerRight" href="photo_Gallery.html">Photo Gallery</a>
-            <a class="headerRight" href="https://na.finalfantasyxiv.com/"> FFXIV</a>
-            </h1>
+    <header class="headerMain" id="topNav">
+        <div class="row-container">
+            <a class="thespianStage" href="index.html"><h1><span style="color:#c7a6ff">Thespian Stage</span></h1></a>
+            <nav aria-label="Main navigation">
+                <a class="headerRight" href="drink_Menu.html"><h1><span style="color:#c7a6ff">Drink Menu</span></h1></a>
+                <a class="headerRight" href="events.html"><h1><span style="color:#c7a6ff">Events</span></h1></a>
+                <a class="headerRight" href="photo_Gallery.html"><h1><span style="color:#c7a6ff">Photo Gallery</span></h1></a>
+                <a class="headerRight" href="https://na.finalfantasyxiv.com/"><h1><span style="color:#c7a6ff">FFXIV</span></h1></a>
+            </nav>
         </div>
-    </div>
-
-    </div>
+    </header>
     
-    <div class="banner-containerMain" id="info">
+    <main class="banner-containerMain" id="info">
         <div class="box-right">
-            <h1>
-                LOCALS FAVOURITE RESTURANT IN <span style="color:#c7a6ff">SHIROGANE WARD 1</span>
-            </h1>
-            <h2>Tucked away from the bustle of the city, this little bar offers a cozy place for adventurers to unwind, share stories, and enjoy a drink or two. Whether you're stopping by after a long day of adventuring or simply looking for some friendly company, there's always a seat waiting for you. Come as you are, stay as long as you like, and make yourself at home!</h2>
-            <h2>Hours of Operation</h2>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Sunday</th>
-                        <th>Monday</th>
-                        <th>Tuesday</th>
-                        <th>Wednesday</th>
-                        <th>Thursday</th>
-                        <th>Friday</th>
-                        <th>Saturday</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>CLOSED</td>
-                        <td>7pm - 12am</td>
-                        <td>5pm - 10pm</td>
-                        <td>7pm - 12am</td>
-                        <td>5pm - 10pm</td>
-                        <td>CLOSED</td>
-                        <td>CLOSED</td>
-                    </tr>
-                </tbody>
-            </table>
-        <div class="box-right">
-        <div class="hours-contact">
-        <div class="box">
-            <h1><span style="color:#c7a6ff">Contact Information</span></h1>
-            <p>Plot 26, Ward 1, Shirogane, Exodus, Primal</p>      
-            <p>Phone: (123) 456-7890</p>
-            <p>Email: info@thespianstage.com</p>
+            <section aria-labelledby="welcome-title">
+                <h1 id="welcome-title">Local's favourite restaurant in <span style="color:#c7a6ff">Shirogane Ward 1</span></h1>
+                <p>Tucked away from the bustle of the city, this little bar offers a cozy place for adventurers to unwind, share stories, and enjoy a drink or two. Whether you're stopping by after a long day of adventuring or simply looking for some friendly company, there's always a seat waiting for you. Come as you are, stay as long as you like, and make yourself at home!</p>
+                <h2>Hours of Operation</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Sunday</th>
+                            <th scope="col">Monday</th>
+                            <th scope="col">Tuesday</th>
+                            <th scope="col">Wednesday</th>
+                            <th scope="col">Thursday</th>
+                            <th scope="col">Friday</th>
+                            <th scope="col">Saturday</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Closed</td>
+                            <td>7 pm - 12 am</td>
+                            <td>5 pm - 10 pm</td>
+                            <td>7 pm - 12 am</td>
+                            <td>5 pm - 10 pm</td>
+                            <td>Closed</td>
+                            <td>Closed</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <div class="hours-contact">
+                <section class="box" aria-labelledby="contact-info-title">
+                    <h2 id="contact-info-title">Contact Information</h2>
+                    <p>Plot 26, Ward 1, Shirogane, Exodus, Primal</p>
+                    <p>Phone: (123) 456-7890</p>
+                    <p>Email: info@thespianstage.com</p>
+                </section>
+                <section class="contact-section" aria-labelledby="contact-form-title">
+                    <h2 id="contact-form-title">Contact Form</h2>
+                    <form action="mailto:arrafhoque@gmail.com" method="post" enctype="text/plain" class="contactForm" id="contactForm">
+                        <label for="name">Name:</label><br>
+                        <input type="text" id="name" name="name" required><br>
+                        <label for="email">Email:</label><br>
+                        <input type="email" id="email" name="email" required><br>
+                        <label for="message">Message:</label><br>
+                        <textarea id="message" name="message" required></textarea><br>
+                        <button type="submit">Send</button>
+                    </form>
+                </section>
+            </div>
         </div>
-        <div class="contact-section">
-            <h1><span style="color:#c7a6ff">Contact Form</span></h1>
-            <form action="mailto:arrafhoque@gmail.com" method="post" enctype="text/plain" class="contactForm" name="contactForm" onsubmit="return validateForm()">
-            <label for="name">Name:</label><br>
-            <input type="text" id="name" name="name"><br>
-            <label for="email">Email:</label><br>
-            <input type="email" id="email" name="email"><br>
-            <label for="message">Message:</label><br>
-            <textarea id="message" name="message"></textarea><br>
-            <input type="submit" value="Send">
-            </form>
-        </div>
-        </div>
-        </div>
-        
-    </div>
-    <!--calander system, Working Socials, form validit-->
-    <script>
-        $(window).on("load", function() {
-            $("#topNav").animate({width: "98.3%"}, 2000, "swing", function(){$("#topNav .row-container").animate({opacity: 1}, 1000);});
-            
-            $("#info").animate({height: "650px", opacity: 1}, 2000, "swing", function(){$("#info .box-right").animate({opacity: 1}, 1000);});
-        });
-    </script>
+    </main>
+
+    <script src="formValidation.js"></script>
 </body>
 </html>

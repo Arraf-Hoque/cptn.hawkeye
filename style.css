@@ -3,7 +3,7 @@ body{
     margin:0;
     background-color: black;
     color:blueviolet;
-    size: 14px;
+    font-size:14px;
 }
 .home-page{
     background-image:url("Home.png");
@@ -11,6 +11,9 @@ body{
     background-size:cover;
     background-attachment:fixed;
     background-repeat:no-repeat;
+}
+.home-page p{
+    font-family: Arial;
 }
 .drink-page{
     background-image:url("DrinkBack.png");
@@ -23,9 +26,9 @@ body{
 nav{
     display:flex;
     justify-content: space-between;
-    align-items: right;
+    align-items: center;
     text-align: right;
-    color:blueviolet;
+    color:#8a2be2;
 }
 h1{
     margin-top: 5px;
@@ -70,7 +73,7 @@ h1{
 }
 .thespianStage{
     display:flex;
-    align-items: left;
+    align-items: center;
     justify-content: space-between;
     background-color:transparent;
     color: inherit;
@@ -139,7 +142,6 @@ h1{
     position:relative;
     overflow:auto;
     z-index:1;
-    flex-flow: row;
     height: 500px;
     width:min(1000px, calc(100% - 32px));
     box-sizing:border-box;
@@ -149,6 +151,18 @@ h1{
     text-align:center;
     color:white;
     background-color:rgba(0, 0, 0, 0.8);
+}
+.drink-price{
+    color:#80bfff;
+}
+.drinkBox dt{
+    margin-top:1rem;
+    font-size:1.25rem;
+    font-weight:bold;
+}
+.drinkBox dd{
+    margin:0.25rem 0 1rem;
+    line-height:1.5;
 }
 .events{
     max-width:1100px;
@@ -329,7 +343,7 @@ h1{
         grid-template-columns:1fr;
     }
 }
-<!--BREAK-->
+/* Drink menu styling */
 .drink-page .banner-container{
     justify-content:flex-start;
 }
@@ -353,7 +367,6 @@ h1{
 
 .box-right{
     position:relative;
-    flex-flow: row-reverse;
     z-index:1;
     width:min(900px, calc(100% - 32px));
     box-sizing:border-box;
@@ -363,9 +376,12 @@ h1{
     color:white;
     
 }
+.box-right > p{
+    font-family: "Helvitica Neue", Helvetica, Arial, sans-serif;
+}
 
 #testContainer{
-    widht:auto;
+    width:auto;
     height:auto;
     position:relative;
     background-color: black;
@@ -394,12 +410,49 @@ h1{
     padding:8px 4px;
 }
 @media (max-width: 700px){
+    .header,
+    .headerMain{
+        padding:8px 12px;
+    }
+    .headerMain{
+        white-space:normal;
+    }
+    .row-container{
+        align-items:flex-start;
+        flex-direction:column;
+    }
+    .row-container nav{
+        width:100%;
+        flex-wrap:wrap;
+        justify-content:flex-start;
+    }
+    .headerRight{
+        flex:0 1 auto;
+        padding:8px;
+        text-align:left;
+    }
+    .hours-contact{
+        flex-direction:column;
+    }
+    .contact-section{
+        text-align:left;
+    }
+    .contact-section .contactForm{
+        display:block;
+        width:100%;
+        text-align:left;
+    }
+    .contactForm input,
+    .contactForm textarea{
+        max-width:100%;
+        box-sizing:border-box;
+    }
     .banner-container{
         min-height:680px;
     }
     .box-right{
         width:calc(100% - 24px);
-        margin-right:12px;
+        margin-right:0px;
         padding:16px 10px;
     }
     .box-right table{
@@ -429,34 +482,46 @@ h1{
 }
 .banner-containerMain{
     position:relative;
-    
-    height: 0px;
+    height:auto;
     z-index:1;
-    display:flex;
-    flex-flow: row-reverse;
+    display:block;
     width:min(900px, calc(100% - 32px));
     box-sizing:border-box;
     margin-top:100px;
     margin-left:auto;
     margin-right:clamp(16px, 5vw, 64px);
-    padding:24px;
+    margin-bottom:32px;
+    padding:0;
     text-align:center;
     color:white;
     background-color:rgba(0, 0, 0, 0.8);
-
+    opacity:0;
 }
 .banner-containerMain > .box-right{
+    width:100%;
+    height: auto;
+    margin:0;
+    padding:24px;
     opacity: 0;
     box-sizing:border-box;
     text-align:center;
     color:white;
     
 }
+@media (max-width:700px){
+    .banner-containerMain{
+        margin-left:auto;
+        margin-right:auto;
+    }
+    .banner-containerMain > .box-right{
+        padding:16px 10px;
+    }
+}
 .banner-right{
     display:flex;
     height: 350px;
     width:max-content;
-    align-items: right;
+    align-items: flex-end;
 }
 table, th, td{
     align-items: center;
@@ -478,7 +543,7 @@ table, th, td{
     text-align: center;
     display:flex;
     justify-content: space-between;
-    color:blueviolet
+    color:blueviolet;
 }
 div.gallery{
 display: flex;
@@ -507,7 +572,7 @@ div.gallery-item{
     color:blueviolet;
 }
 
-<!-- Photo Gallery Constainers --->
+/* Photo gallery containers */
 * {
     box-sizing: border-box;
 }
@@ -517,10 +582,35 @@ div.gallery-item{
     width: 80%;
     max-width: 1280px;
     margin: 0 auto;
+    color:white;
 }
 
 .gallerySlides {
     display: none;
+}
+
+.gallerySlides img {
+    display:block;
+    width:auto;
+    height:auto;
+    max-width:100%;
+    max-height:65vh;
+    margin:0 auto;
+    object-fit:contain;
+}
+
+.galleryThumbnail{
+    display:block;
+    width:100%;
+    padding:0;
+    border:0;
+    background:transparent;
+    cursor:pointer;
+}
+
+.galleryThumbnail:focus-visible{
+    outline:2px solid #c7a6ff;
+    outline-offset:2px;
 }
 
 .cursor{
@@ -541,6 +631,8 @@ div.gallery-item{
     border-radius: 0 3px 3px 0;
     user-select: none;
     -webkit-user-select: none;
+    border:0;
+    background:transparent;
 
 }
 
@@ -589,10 +681,12 @@ div.gallery-item{
     display: block;
     width:100%;
 }
-
-
 .demo {
     opacity: 0.6;
+}
+
+.galleryThumbnail.active .demo{
+    opacity:1;
 }
 
 .active, .demo:hover{

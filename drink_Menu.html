@@ -1,52 +1,51 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-    <link rel="stylesheet" href="style.css"> 
-    <title>Thespian Stage Main Page</title>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Drink Menu - Thespian Stage</title>
     <script src="jquery.js"></script>
-    </head>
-
+    <script src="animations.js" defer></script>
+</head>
 <body class="drink-page">
-    
-    <div class="header" id="topNav">
-    <div class="row-container">
-        <a class="thespianStage" href="index.html"><h1>Thespian Stage</h1></a>
-        <div class="box-last">
-           <h1>
-            <a class="headerRight" href="drink_Menu.html">Drink Menu</a>  
-            <a class="headerRight" href="events.html">Events</a>
-            <a class="headerRight" href="photo_Gallery.html">Photo Gallery</a>
-            <a class="headerRight" href="https://na.finalfantasyxiv.com/"> FFXIV</a>
-            </h1>
+    <header class="headerMain" id="topNav">
+        <div class="row-container">
+            <a class="thespianStage" href="index.html"><h1><span style="color:#c7a6ff">Thespian Stage</span></h1></a>
+            <nav aria-label="Main navigation">
+                <a class="headerRight" href="drink_Menu.html"><h1><span style="color:#c7a6ff">Drink Menu</span></h1></a>
+                <a class="headerRight" href="events.html"><h1><span style="color:#c7a6ff">Events</span></h1></a>
+                <a class="headerRight" href="photo_Gallery.html"><h1><span style="color:#c7a6ff">Photo Gallery</span></h1></a>
+                <a class="headerRight" href="https://na.finalfantasyxiv.com/"><h1><span style="color:#c7a6ff">FFXIV</span></h1></a>
+            </nav>
         </div>
-    </div>
+    </header>
 
-    </div>
-    
-    <div class="banner-container">
-        <div class="drinkBox">
-            <h1>DrinkMenu</h1>
-                <dl>
-                    <h2><dt>Dear Old Self - <span style="color: blue;">100 gil</span></dt></h2>
-                    <h3><dd style="font-family: Helvetica;">A strong and citrusy drink from Costa Del Sol. Apparently, it was a drink the creator drank a lot when he was young. Said it reminds him of days lacking regret.</dd></h3>
-                    <h2><dt>Vivid Green - <span style="color: blue;">150 gil</span></dt></h2>
-                    <h3><dd>A melon juice based drink with quite the amount of liquor from Alexandria. Often sold on long distance trains, so people associate it with them.</dd></h3>
-                    <h2><dt>"Water" - <span style="color: blue;">300 gil</span></dt></h2>
-                    <h3><dd>This is just 96% alcohol, 3% is your last hopes and dreams, the last percent being your want to strip after you drink this. Drink at your own risk.</dd></h3>
-                    <h2><dt>Blue Fairy - <span style="color: blue;">200 gil</span></dt></h2>
-                    <h3><dd>Light, airy and magical. One of these will make your teeth blue. Hope you brushed them well.</dd></h3>    
-                                
-                </dl>
-            
-        </div>
-    </div>
+    <main class="banner-container">
+        <section class="drinkBox" aria-labelledby="drink-menu-title">
+            <h1 id="drink-menu-title">Drink Menu</h1>
+            <dl>
+                <dt>Dear Old Self - <span class="drink-price">100 gil</span></dt>
+                <dd>A strong and citrusy drink from Costa Del Sol. Apparently, it was a drink the creator drank a lot when he was young. Said it reminds him of days lacking regret.</dd>
+
+                <dt>Vivid Green - <span class="drink-price">150 gil</span></dt>
+                <dd>A melon juice based drink with quite the amount of liquor from Alexandria. Often sold on long distance trains, so people associate it with them.</dd>
+
+                <dt>"Water" - <span class="drink-price">300 gil</span></dt>
+                <dd>This is just 96% alcohol, 3% is your last hopes and dreams, the last percent being your want to strip after you drink this. Drink at your own risk.</dd>
+
+                <dt>Blue Fairy - <span class="drink-price">200 gil</span></dt>
+                <dd>Light, airy and magical. One of these will make your teeth blue. Hope you brushed them well.</dd>
+                
+            </dl>
+        </section>
+    </main>
 
     <script>
-    $(window).on("load", function() {
-        $("#topNav").show();
-        $("#info").animate({top: "-100px", left: "1000px", opacity: 1}, 1000);
+        $(document).ready(function() {
+           $('#topNav').show();
+        });
+    </script>
 
-    });
-</script>
 </body>
 </html>

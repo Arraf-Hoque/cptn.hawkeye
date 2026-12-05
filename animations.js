@@ -1,42 +1,18 @@
-function opacityIncreaseHeader(containerName) {
-    const elem = document.querySelector(containerName);
-    if (!elem) return;
-    const duration = 1000;
-    const startTime = performance.now();
-    elem.style.opacity = "0";
+$(function () {
+    const $header = $("#topNav");
 
-    function fade(timestamp) {
-        const progress = Math.min((timestamp - startTime) / duration, 1);
-        elem.style.opacity = progress;
-
-        if (progress < 1) {
-            requestAnimationFrame(fade);
-        }
+    if ($header.hasClass("headerMain")) {
+        $header.animate({ width: "100%" }, 2000, "swing", function () {
+            $header.find(".row-container").animate({ opacity: 1 }, 1000);
+        });
+    } else {
+        $header.fadeIn();
     }
 
-    requestAnimationFrame(fade);
-}
-function opacityIncreaseBox(containerName) {
-    const elem = document.querySelector(containerName);
-    if (!elem) return;
-    const duration = 1000;
-    const startTime = performance.now();
-    elem.style.opacity = "0";
-    elem.style.transform = "translateY(22px)";
-
-    function fade(timestamp) {
-        const progress = Math.min((timestamp - startTime) / duration, 1);
-        elem.style.opacity = progress;
-        elem.style.transform = `translateY(${22 * (1 - progress)}px)`;
-
-        if (progress < 1) {
-            requestAnimationFrame(fade);
-        }
+    const $info = $("#info");
+    if ($info.length) {
+        $info.animate({ opacity: 1 }, 2000, "swing", function () {
+            $info.find(".box-right").animate({ opacity: 1 }, 1000);
+        });
     }
-
-    requestAnimationFrame(fade);
-}
-var containerName = ".header";
-opacityIncreaseHeader(containerName);
-containerName = ".box-right";
-opacityIncreaseBox(containerName);
+});
